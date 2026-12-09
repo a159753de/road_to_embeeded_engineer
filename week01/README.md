@@ -36,8 +36,8 @@
 | ------------------------------------------- | ---- |
 | ESP32-S3-DevKitC-1                          | ✅   |
 | 邏輯分析儀（24 MHz 8ch，fx2lafw 相容）      | ⬜   |
-| 杜邦線（公母）                              | ⬜   |
-| 兩條 USB 傳輸線（要能傳資料，不是只能充電） | ⬜   |
+| 杜邦線（公母）                              | ✅   |
+| 兩條 USB 傳輸線（要能傳資料，不是只能充電） | ✅   |
 | 三用電錶（選用）                            | ⬜   |
 
 DevKitC-1 有兩個 USB 孔：
@@ -75,8 +75,8 @@ idf.py -p /dev/ttyUSB0 flash monitor   # 埠名依實際裝置，可能是 /dev/
 
 Linux 權限：把自己加進 `dialout`（或 `uucp`）群組，並依文件裝 OpenOCD 的 udev rules，否則下一步會出現 `LIBUSB_ERROR_ACCESS`。
 
-- [ ] `idf.py --version` 版本：`__________`
-- [ ] monitor 看到 `Hello world!` 與晶片資訊
+- [V] `idf.py --version` 版本：`___ESP-IDF v6.1____`
+- [V] monitor 看到 `Hello world!` 與晶片資訊
 
 ### 2. USB-JTAG + OpenOCD + GDB
 
@@ -109,8 +109,8 @@ bt                      # backtrace
 
 > 注意：ESP32-S3 硬體斷點數量有限（每核 2 個），下太多會失敗；預設最佳化是 `-Og`，若變數顯示 `<optimized out>`，到 `idf.py menuconfig` → Compiler options 檢查最佳化等級。
 
-- [ ] 成功在 `app_main` 停下並單步
-- [ ] 用 GDB 改變數，行為跟著改變
+- [V] 成功在 `app_main` 停下並單步
+- [V] 用 GDB 改變數，行為跟著改變
 
 ### 3. PulseView 抓 UART 波形
 
@@ -176,6 +176,7 @@ bt                      # backtrace
 | `idf.py monitor` 輸出           | ![monitor](images/monitor.png)             |
 | OpenOCD 連線成功                | ![openocd](images/openocd.png)             |
 | GDB 停在斷點、`info locals`     | ![gdb](images/gdb-breakpoint.png)          |
+| GDB 修改變數 `i`，倒數跳回 9    | ![setvar](images/gdb-set-var.png)          |
 | PulseView UART 解碼（整段）     | ![pulseview](images/pulseview-uart.png)    |
 | PulseView 量 1 bit 寬度（放大） | ![bitwidth](images/pulseview-bitwidth.png) |
 | 接線照片                        | ![wiring](images/wiring.jpg)               |
