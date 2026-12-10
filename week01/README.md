@@ -139,32 +139,40 @@ bt                      # backtrace
 讀 [SparkFun Pull-up Resistors](https://learn.sparkfun.com/tutorials/pull-up-resistors/all) 與 [SparkFun I2C](https://learn.sparkfun.com/tutorials/i2c/all)，用自己的話回答（直接寫在下面）：
 
 1. 為什麼 GPIO 輸入腳不能浮接？浮接會發生什麼事？
-   >
+   > 浮接：腳位或訊號沒有接到明確的電位(如VCC、GND)，導致電位不穩定。
+   > 浮接會導致 (1)讀到的值是隨機的 (2)耗電增加，因此要用「上拉/下拉電阻」，讓腳位在沒有驅動時有預設電位。
 2. 上拉電阻太大、太小各有什麼問題？I2C 常見為什麼是 4.7 kΩ？
-   >
+   > 太大：會讓拉升過程變慢(電流小)，在還沒拉升到高電位時就讓 bit 先被讀取，產生干擾。
+   > 太小：電流大，讓 Low 拉不下去，可能會被誤判成 High。
+   > 經驗法則先用 4.7 kΩ，因為介於上拉電阻的合理範圍區間，可以依照實際狀況再進行調整。
 3. 推挽（push-pull）與開汲極（open-drain）輸出差在哪？I2C 為什麼一定要用開汲極？
-   >
+   > push-pull：可以主動輸出高/低電位，不用上拉電阻。
+   > open-drain：只能主動拉低電位，需搭配上拉電阻才能得到高電位。
+   > 使用 open-drain 才不會讓設備之間爭搶 bus。
 4. 3.3 V 邏輯的 High／Low 門檻大約是多少？為什麼不能把 5 V 訊號直接接到 ESP32-S3 或 RV2 的 GPIO？
-   >
+   > 一般來說，2 V 以上算 High，0.8 V 以下算 Low。
+   > ESP32S3能承受的最大電壓為 3.6 V，5 V 會燒壞腳位；RV2 的 GPIO 同樣不耐 5 V。
 5. UART 閒置時是高電位還是低電位？start bit 和 stop bit 分別是什麼電位？
-   >
+   > 閒置時是高電位。
+   > Start bit：低電位。
+   > Stop bit：高電位。
 6. （選做）用三用電錶量 DevKitC-1 的 3V3 腳與 GND，讀值：`____ V`
 
 ### 5. 建立 repo
 
-- [ ] 建 GitHub repo，放入根目錄 README.md 與本檔
+- [V] 建 GitHub repo，放入根目錄 README.md 與本檔
 - [ ] 建好 `week01/images/`、`journal/`、`docs/`
-- [ ] `.gitignore` 排除 `build/`、`sdkconfig.old`、`managed_components/`
+- [V] `.gitignore` 排除 `build/`、`sdkconfig.old`、`managed_components/`
 - [ ] 寫第一篇週記 `journal/2026-W51.md`
 
 ---
 
 ## 完成標準（全部打勾才算過）
 
-- [ ] 實體 ESP32-S3 跑出 `hello_world`
-- [ ] **GDB 單步截圖**：停在斷點、看得到變數值
+- [V] 實體 ESP32-S3 跑出 `hello_world`
+- [V] **GDB 單步截圖**：停在斷點、看得到變數值
 - [ ] **PulseView 解碼出 hello 的 UART 波形截圖**，附 bit 寬度量測
-- [ ] 基礎電子筆記 5 題都有答案
+- [V] 基礎電子筆記 5 題都有答案
 - [ ] repo 建好並有 README
 
 ---
