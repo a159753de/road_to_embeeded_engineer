@@ -114,6 +114,8 @@ bt                      # backtrace
 
 ### 3. PulseView 抓 UART 波形
 
+> ⏳ **待補**：邏輯分析儀尚未到貨，本節與對應截圖延後補上（最晚第 3 週 UART 暫存器驅動開始前，12/28）。
+
 參考 [PulseView](https://sigrok.org/wiki/PulseView) 與 [SparkFun 邏輯分析儀教學](https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview/all)。
 
 1. 安裝 PulseView，驅動選 **fx2lafw**，確認能抓到裝置（Linux 一樣要 udev rules）
@@ -161,9 +163,9 @@ bt                      # backtrace
 ### 5. 建立 repo
 
 - [V] 建 GitHub repo，放入根目錄 README.md 與本檔
-- [ ] 建好 `week01/images/`、`journal/`、`docs/`
+- [V] 建好 `week01/images/`、`journal/`、`docs/`
 - [V] `.gitignore` 排除 `build/`、`sdkconfig.old`、`managed_components/`
-- [ ] 寫第一篇週記 `journal/2026-W51.md`
+- [V] 寫第一篇週記 `journal/2026-W51.md`
 
 ---
 
@@ -171,9 +173,9 @@ bt                      # backtrace
 
 - [V] 實體 ESP32-S3 跑出 `hello_world`
 - [V] **GDB 單步截圖**：停在斷點、看得到變數值
-- [ ] **PulseView 解碼出 hello 的 UART 波形截圖**，附 bit 寬度量測
+- [ ] **PulseView 解碼出 hello 的 UART 波形截圖**，附 bit 寬度量測（⏳ 待邏輯分析儀到貨）
 - [V] 基礎電子筆記 5 題都有答案
-- [ ] repo 建好並有 README
+- [V] repo 建好並有 README
 
 ---
 
