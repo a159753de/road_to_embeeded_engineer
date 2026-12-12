@@ -47,7 +47,7 @@ BME280 ──I2C──▶ 自寫 IIO kernel driver ──▶ C daemon ──MQTT
 ### 階段一：MCU 基本功（ESP32-S3）
 
 - [ ] [第 1 週](week01/)（12/14–12/20）環境、USB-JTAG + GDB、邏輯分析儀、基礎電子
-- [ ] 第 2 週（12/21–12/27）純暫存器 GPIO（不呼叫 `gpio_*` API，自寫 `reg_gpio.h`）
+- [ ] [第 2 週](week02/)（12/21–12/27）純暫存器 GPIO（不呼叫 `gpio_*` API，自寫 `reg_gpio.h`）
 - [ ] 第 3 週（12/28–01/03）UART 暫存器驅動 + RX 中斷 + Ring Buffer
 - [ ] 第 4 週（01/04–01/10）GPIO 手刻 I2C（bit-banging），讀 BME280 chip ID、驅動 SSD1306
 - [ ] 第 5 週（01/11–01/17）**專案 A** 微型終端顯示器
