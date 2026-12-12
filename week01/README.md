@@ -49,10 +49,10 @@ DevKitC-1 有兩個 USB 孔：
 
 邏輯分析儀接線（抓 UART0 TX）：
 
-| 邏輯分析儀 | ESP32-S3                            |
-| ---------- | ----------------------------------- |
-| CH0        | GPIO43（U0TXD）                     |
-| GND        | GND（**一定要共地**，否則波形會亂） |
+| 邏輯分析儀             | ESP32-S3                            |
+| ---------------------- | ----------------------------------- |
+| CH1（PulseView 的 D0） | GPIO43（U0TXD）                     |
+| GND                    | GND（**一定要共地**，否則波形會亂） |
 
 > 實際腳位以 [DevKitC-1 使用者指南](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html) 的 pin layout 為準，接之前自己對一次。
 
@@ -114,27 +114,27 @@ bt                      # backtrace
 
 ### 3. PulseView 抓 UART 波形
 
-> ⏳ **待補**：邏輯分析儀尚未到貨，本節與對應截圖延後補上（最晚第 3 週 UART 暫存器驅動開始前，12/28）。
+> 邏輯分析儀於 2026-12-12 到貨補做（24 MHz 8ch，Saleae Logic 相容，USB ID 0925:3881，Zadig 裝 WinUSB）。設定：8 MHz、20 M samples。
 
 參考 [PulseView](https://sigrok.org/wiki/PulseView) 與 [SparkFun 邏輯分析儀教學](https://learn.sparkfun.com/tutorials/using-the-usb-logic-analyzer-with-sigrok-pulseview/all)。
 
 1. 安裝 PulseView，驅動選 **fx2lafw**，確認能抓到裝置（Linux 一樣要 udev rules）
 2. 取樣率設 **≥ 1 MHz**（115200 bps 一個 bit 約 8.68 µs，至少要 8 倍以上取樣）；取樣數設足夠涵蓋一整段輸出
-3. 觸發設 CH0 下降緣（UART 閒置為高電位，start bit 會拉低），按 Run 後按板子的 RST 鍵
-4. 加 **UART decoder**：RX = CH0、baud 115200、8 data bits、no parity、1 stop bit
+3. 觸發設 D0（外殼標示 CH1）下降緣（UART 閒置為高電位，start bit 會拉低），按 Run 後按板子的 RST 鍵
+4. 加 **UART decoder**：RX = D0、baud 115200、8 data bits、no parity、1 stop bit
 5. 找到 `Hello world!` 的字元，量一個 bit 的寬度
 
 量測紀錄：
 
-| 項目                     | 理論值  | 量測值      | 誤差       |
-| ------------------------ | ------- | ----------- | ---------- |
-| 1 bit 寬度               | 8.68 µs | \_\_\_\_ µs | \_\_\_\_ % |
-| 1 個字元（10 bits，8N1） | 86.8 µs | \_\_\_\_ µs | \_\_\_\_ % |
+| 項目                     | 理論值  | 量測值                                                  | 誤差       |
+| ------------------------ | ------- | ------------------------------------------------------- | ---------- |
+| 1 bit 寬度               | 8.68 µs | 8.68 µs（游標夾 start + 8 data = 9 bit，78.125 µs ÷ 9） | < 0.01 %   |
+| 1 個字元（10 bits，8N1） | 86.8 µs | \_\_\_\_ µs                                             | \_\_\_\_ % |
 
 延伸（有空再做）：把取樣率故意降到 200 kHz，看 decoder 什麼時候開始解錯，寫下原因。
 
-- [ ] PulseView 解碼出 `Hello world!`
-- [ ] bit 寬度誤差 < 2%
+- [V] PulseView 解碼出 `Hello world!`
+- [V] bit 寬度誤差 < 2%
 
 ### 4. 基礎電子筆記
 
@@ -173,7 +173,7 @@ bt                      # backtrace
 
 - [V] 實體 ESP32-S3 跑出 `hello_world`
 - [V] **GDB 單步截圖**：停在斷點、看得到變數值
-- [ ] **PulseView 解碼出 hello 的 UART 波形截圖**，附 bit 寬度量測（⏳ 待邏輯分析儀到貨）
+- [V] **PulseView 解碼出 hello 的 UART 波形截圖**，附 bit 寬度量測
 - [V] 基礎電子筆記 5 題都有答案
 - [V] repo 建好並有 README
 
@@ -190,6 +190,7 @@ bt                      # backtrace
 | PulseView UART 解碼（整段）     | ![pulseview](images/pulseview-uart.png)    |
 | PulseView 量 1 bit 寬度（放大） | ![bitwidth](images/pulseview-bitwidth.png) |
 | 接線照片                        | ![wiring](images/wiring.jpg)               |
+| 接線特寫（背面絲印：白 = TX、黑 = G） | ![closeup](images/wiring-closeup.jpg) |
 
 ---
 

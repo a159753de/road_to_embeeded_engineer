@@ -2,3 +2,5 @@ build/
 sdkconfig.old
 managed_components/
 dependencies.lock
+# 各週資料夾層級的 VS Code 設定（CMake 擴充套件自動產生，含本機絕對路徑）
+week*/.vscode/
